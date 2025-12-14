@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Site</title>
+
+    <style>
+        body {
+            background: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+        }
+
+        /* TELA DE SENHA */
+        #login {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* SITE */
+        #site {
+            display: none;
+            padding-top: 80px;
+        }
+
+        .presente {
+            font-size: 100px;
+            cursor: pointer;
+        }
+
+        #mensagem {
+            margin-top: 30px;
+            font-size: 22px;
+            opacity: 0;
+            transition: opacity 2s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TELA DE SENHA -->
+    <div id="login">
+        <h2>🔒 Acesso restrito</h2>
+        <p>Dica: pessoa que eu amo</p>
+
+        <input type="password" id="senha" placeholder="Digite a senha">
+        <button onclick="entrar()">Entrar</button>
+    </div>
+
+    <!-- SITE REAL -->
+    <div id="site">
+        <h2>Clique no presente</h2>
+
+        <div class="presente" onclick="mostrarMensagem()">🎁</div>
+
+        <div id="mensagem">
+            Eu te odeio Isadora
+        </div>
+    </div>
+
+    <audio id="musica">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function entrar() {
+            const senha = document.getElementById("senha").value;
+
+            if (senha === "Valentina") {
+                document.getElementById("login").style.display = "none";
+                document.getElementById("site").style.display = "block";
+            } else {
+                alert("Senha incorreta ❌");
+            }
+        }
+
+        function mostrarMensagem() {
+            // Mostra a mensagem devagar
+            document.getElementById("mensagem").style.opacity = "1";
+
+            // Toca a música
+            document.getElementById("musica").play();
+
+            // Faz o celular vibrar (se suportado)
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200]); // vibra, pausa, vibra
+            }
+        }
+    </script>
+
+</body>
+</html>
